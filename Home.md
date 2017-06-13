@@ -5,22 +5,25 @@ This wiki contains the getting started content posted the [IBM Code](https://dev
 Automatically scale to handle peaks in banking customer demand
 
 ## Hero text
-Enable your bank deposit processing system to scale automatically in response to payday demand
+Enable your mobile check deposit processing system to scale automatically in response to payday demand
 
 ## Intro text
 In retail banking deposit processing, IT systems are often over-provisioned in anticipation of peak demand, such as payday every other Friday. A serverless architecture scales compute capacity in response to demand and can be used to efficiently match the exact capacity needed. This results in a better customer experience, and an overall better match between bank IT costs and customer demand.
 
 ## Overview
-This developer journey shows the power of serverless, event-driven architectures to support a cloud analytics workflow that provides better customer service for smarter home appliances. We demonstrate an edge-to-cloud scenario that integrates the Watson IoT Platform, OpenWhisk, and Bluemix services. It’s important to know how to maximize the full benefits of your IoT-enabled appliances because this emerging type of application design is becoming the standard.
+This developer journey shows the power of serverless, event-driven architectures to support a retail banking mobile or branch check deposit system. We demonstrate how check images can be uploaded, resized, parsed, and deposited using several serverless functions. This use case highlights how automatic scale and granular pricing for cloud services can make serverless architectures attractive for retail banking workloads that have a high degree of difference between peak and idle demand.
 
-In this scenario, a network-connected refrigerator sends status messages about its parts to the Watson IoT Platform service in Bluemix. The Watson IoT Platform triggers actions in OpenWhisk to analyze the message content and determine whether a part requires replacement. If a part requires replacement, the warranty status of the appliance is checked. If the part is under warranty, a replacement is automatically ordered and an email notification is sent. If the part is no longer under warranty, a pending order is created and a request for authorization of payment is issued.
+In this scenario, a check image is uploaded to object storage on the cloud where it is resized for use on a customer portal and for archival purpose. It is then parsed to extract deposit account and routing numbers which are supplemented with user or teller supplied information to process the check automatically. This reduces errors and makes the deposit available more quickly for customers.
 
 ## Flow
-1. One
-2. Two
-3. Three
-4. Four
-5. Five
+1. A mobile app user or teller at a bank branch scans and places an image into an object storage service (the incoming container) named with the customer email, deposit to account, amount of the check, and timestamp encoded in the file name.
+2. A trigger invokes an action every 20 seconds to poll the object storage service for new check images. (An alternative implementation can push this event instead of polling).
+3. This action queries the object storage service. For each file found, it invokes another action to process the checks asynchronously.
+4. This action downloads the image and puts two resized copies (50% and 25% scaled) into an archive database and the original in an audit database. When all inserts have completed successfully, the files are deleted from the object storage service.
+5. A change trigger on the audit database invokes an action to parse the full size image.
+6. This action retrieves the image, then calls an action to read the from account information and routing number. If it can't read this information, the check is flagged as needing additional human review. It stores the results into a parsed database.
+7. Another trigger is then fired by that change to the parsed database and invokes another action.
+8. This final action retrieves the account details from the parsed record, logs the transaction in the processed database and sends an email alerting the customer.
 
 ## Components
 * OpenWhisk
