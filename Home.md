@@ -2,13 +2,13 @@
 This wiki contains the getting started content posted the [IBM Code](https://developer.ibm.com/code/) site.
 
 ## Page head
-Power your smart fridge to request replacement parts  
+Automatically scale to handle peaks in banking customer demand
 
 ## Hero text
-Enable your network-connected smart fridge to request its own service and replacement parts
+Enable your bank deposit processing system to scale automatically in response to payday demand
 
 ## Intro text
-The Internet of Things (IoT) enables manufacturers and their customers to make more efficient use of consumer appliances by connecting them to a network of other appliances and diagnostic services and support. IoT-enabled appliances and devices, together with their on-board software, pair with analytics in the cloud to improve functionality and lower the cost of maintenance. The appliance lasts longer and provides a simpler, more positive user experience.
+In retail banking deposit processing, IT systems are often over-provisioned in anticipation of peak demand, such as payday every other Friday. A serverless architecture scales compute capacity in response to demand and can be used to efficiently match the exact capacity needed. This results in a better customer experience, and an overall better match between bank IT costs and customer demand.
 
 ## Overview
 This developer journey shows the power of serverless, event-driven architectures to support a cloud analytics workflow that provides better customer service for smarter home appliances. We demonstrate an edge-to-cloud scenario that integrates the Watson IoT Platform, OpenWhisk, and Bluemix services. It’s important to know how to maximize the full benefits of your IoT-enabled appliances because this emerging type of application design is becoming the standard.
