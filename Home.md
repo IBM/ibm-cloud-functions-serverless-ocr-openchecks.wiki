@@ -1,5 +1,4 @@
-# Title
-
+# Project OpenChecks on IBM Code
 This wiki contains the getting started content posted the [IBM Code](https://developer.ibm.com/code/) site.
 
 ## Page head
