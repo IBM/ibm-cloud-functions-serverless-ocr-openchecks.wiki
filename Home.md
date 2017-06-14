@@ -8,7 +8,7 @@ Automatically scale to handle peaks in banking customer demand
 Enable your mobile check deposit processing system to scale automatically in response to payday demand
 
 ## Intro text
-In retail banking deposit processing, IT systems are often over-provisioned in anticipation of peak demand, such as payday every other Friday. A serverless architecture scales compute capacity in response to demand and can be used to efficiently match the exact capacity needed. This results in a better customer experience, and an overall better match between bank IT costs and customer demand.
+In retail banking deposit processing, IT systems are often over-provisioned in anticipation of peak demand, such as payday (once every two weeks). A serverless architecture scales compute capacity up or down in response to demand and can be used to efficiently match the exact capacity needed. This results in a better customer experience, and a more accurate match between bank IT costs and customer demand.
 
 ## Overview
 This developer journey shows the power of serverless, event-driven architectures to support a retail banking mobile or branch check deposit system. We demonstrate how check images can be uploaded, resized, parsed, and deposited using several serverless functions. This use case highlights how automatic scale and granular pricing for cloud services can make serverless architectures attractive for retail banking workloads that have a high degree of difference between peak and idle demand.
@@ -48,3 +48,8 @@ Imagine that your team is a mobile video game studio of three people. ...
 But it doesn't have to be this way. If you had implemented your backend logic as individual microservices deployed to a serverless platform like OpenWhisk, the system could have autoscaled to match demand exactly. ...
 
 This is the promise of an event-driven, serverless architecture for new cloud-native applications such as those that support the microservices needed for mobile gaming backends. Check out the new OpenWhisk demo on ...
+
+
+Bank of Santander leveraged openwhisk to auto process their nightly check processing batch job using OCR. It would scan the check, translate its amount/bank account number, resize the image and store it. Openwhisk was using to trigger the actions to get the checks processed
+
+Dan Krook has given talks on this at interconnect in conjunction with santandar. They reduced their spend on check processing down to $37k PER YEAR. they process millions and millions of checks per year
