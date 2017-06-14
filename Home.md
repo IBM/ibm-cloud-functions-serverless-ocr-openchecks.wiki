@@ -41,15 +41,15 @@ In this scenario, a check image is uploaded to object storage on the cloud where
 * [Build a cloud native app with Apache OpenWhisk](https://developer.ibm.com/tv/build-a-cloud-native-app-with-apache-openwhisk/) - At this live coding event, Daniel Krook provides an overview of serverless architectures, introduces the OpenWhisk programming model, and then deploys an OpenWhisk application on IBM Bluemix, while you watch, step-by-step.
 
 ## Blog post
-Bank deposit processing with OpenWhisk
+Serverless, autoscaled check deposit processing with OpenWhisk
 
-Imagine that your team is a mobile video game studio of three people. ...
+Santander is one of the largest companies in the world, yet size is no guarantee of future survival given several challenges in the retail banking industry, primarily from disruptive new startups and a changing regulatory landscape. 
 
-But it doesn't have to be this way. If you had implemented your backend logic as individual microservices deployed to a serverless platform like OpenWhisk, the system could have autoscaled to match demand exactly. ...
+Success requires cutting-edge cloud computing solutions that achieve better resource utilization through automatic application scaling to match demand; and an associated, finer-grained cost model that helps distribute compute load at a lower cost. 
 
-This is the promise of an event-driven, serverless architecture for new cloud-native applications such as those that support the microservices needed for mobile gaming backends. Check out the new OpenWhisk demo on ...
+[Developers at IBM and Santander partnered to create a next-generation prototype for retail banking with the OpenWhisk open source project hosted on IBM Bluemix](https://myibm.ibm.com/events/interconnect/all-sessions/session/5513A), which enables serverless architectures for event-driven programming. 
 
+In the OpenChecks journey, you can learn how to develop an event-driven serverless architecture that autoscales in response to highly variable workload demands. For Santander, this means deploying a system that scales up as needed to handle payday check deposits, and scales down the other days of the two week period. 
 
-Bank of Santander leveraged openwhisk to auto process their nightly check processing batch job using OCR. It would scan the check, translate its amount/bank account number, resize the image and store it. Openwhisk was using to trigger the actions to get the checks processed
+This results in fewer outages for customers when they need access to their money quickly, and it means that Santander does not pay for idle capacity (nor worry about underprovisioning server capacity) in its data center. 
 
-Dan Krook has given talks on this at interconnect in conjunction with santandar. They reduced their spend on check processing down to $37k PER YEAR. they process millions and millions of checks per year
