@@ -28,6 +28,8 @@ In this scenario, a check image is uploaded to object storage on the cloud where
 ## Components
 * OpenWhisk
 * Cloudant NoSQL DB
+* Object Storage
+* SendGrid
 
 ## Featured technologies
 * Serverless
